@@ -4,7 +4,7 @@ Tip: Laboratuvar (kalıcı) · İlk görülme: 2026-07-27 · Son güncelleme: 20
 
 ## Şu anki durum
 
-Alibaba'nın güncel ailesi Qwen 4'tür. En büyük modeli Qwen4-Max (16 Kasım) yaklaşık 2,4 trilyon parametreli ve ağırlıkları kapalı; buna karşılık cihazda çalışmaya uygun Qwen4-35B-A3B (4 Aralık) Apache-2.0 lisansıyla açık ve 1 milyon token bağlamını destekliyor. Qwen modelleri açık ağırlık ekosisteminin en çok kullanılan temeli olmaya devam ediyor; başka şirketler de kendi modellerini Qwen üzerine kuruyor.
+Alibaba'nın güncel ailesi Qwen 4'tür. En büyük modeli Qwen4-Max (16 Kasım) yaklaşık 2,4 trilyon parametreli ve ağırlıkları kapalı; buna karşılık cihazda çalışmaya uygun Qwen4-35B-A3B (4 Aralık) Apache-2.0 lisansıyla açık ve 1 milyon token bağlamı destekliyor. Qwen modelleri açık ağırlık ekosisteminin en çok kullanılan temeli olmaya devam ediyor; başka şirketler de kendi modellerini Qwen üzerine kuruyor.
 
 ## Kronoloji
 
