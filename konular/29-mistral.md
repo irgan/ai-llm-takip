@@ -1,0 +1,20 @@
+# #29 Mistral AI
+
+Tip: Laboratuvar (kalıcı) · İlk görülme: 2026-09-14 · Son güncelleme: 2026-12-19
+
+## Şu anki durum
+
+Avrupa'nın en büyük model geliştiricisi Mistral, Eylül'de 3 milyar euroluk yatırım aldı ve ağırlıklarını açık yayımladığı modellerle ilerliyor. 17 Aralık'ta Nvidia ile geliştirdiği Mistral 5 ailesinin ilk iki modelini (Nano ve Flash) önizleme olarak yayımladı. Bu modeller "Mistral Ecosystem Open-Weight" lisansıyla geliyor: kullanım ücretsiz, ancak modeli barındırıp hizmet olarak sunanlar ve büyük gelirli şirketler için ücretli.
+
+## Kronoloji
+
+- **2026-12-19 — Mistral 5 Nano ve Flash (17 Aralık, önizleme).** Nano 95 milyar toplam / 7 milyar aktif parametreli ve tek bir Nvidia Hopper GPU'da çalışabiliyor; Flash 422 milyar toplam / 24 milyar aktif parametreli. Ağırlıklar Hugging Face'te; API fiyatı 1 milyon token için Flash'ta 0,21 dolar girdi / 0,60 dolar çıktı, Nano'da 0,105 / 0,30 dolar. Mistral'in kendi ölçümüne göre Flash, Artificial Analysis Intelligence Index'te 40,4 puan aldı ve Nano, Mistral'in iç kodlama testinde bir önceki büyük model Large 4'ü geçiyor. Bağlam penceresi açıklanmadı. Kaynak: mistral.ai/news/mistral-5 (birincil).
+- **2026-12-04 — Clipstral (30 Kasım).** Metin ve görseli birlikte işleyen 1,24 milyar parametreli, Apache lisanslı embedding modeli.
+- **2026-11-07 — Mistral Studio genişletmesi (5 Kasım).** Yönetilen ajanlar, iş akışları ve değerlendirme araçları; bulut, özel ağ ve şirket içi kurulum seçenekleri.
+- **2026-11-01 — Mistral Large 4 açık ağırlık (29 Ekim).** 1 trilyon toplam / 52 milyar aktif parametreli model açık ağırlık olarak yayımlandı; API fiyatı 0,70/2,10 dolar.
+- **Eski dönem özeti (Eylül–Ekim).** 8 Eylül'de 3 milyar euroluk D serisi yatırım; 6 Ekim'de Large 4 önizlemesi; CERN ile "Flare" işbirliği.
+
+## İzlenecekler
+
+- Mistral 5'in daha büyük modelleri ve önizlemeden çıkış tarihi.
+- Mistral 5'in bağlam penceresi ve bağımsız ölçümleri.
