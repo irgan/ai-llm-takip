@@ -2,105 +2,103 @@
 
 > Bu dosya, zamanlayıcıda tanımlı görevin talimatının kopyasıdır. Görev bu dosyayı OKUMAZ; asıl talimat zamanlayıcıdadır. Talimat değiştiğinde ikisini birlikte güncelle.
 >
-> Zamanlama ayarı: **Daily, 09:00** (İstanbul). 3 günlük ritmi ADIM 0'daki kapı sağlıyor.
-> Son güncelleme: 2026-10-16
+> Zamanlama: her gün (İstanbul); 3 günlük ritmi ADIM 0'daki kapı sağlıyor.
+> Son güncelleme: 2026-12-20 — Kerem'in geri bildirimiyle yeniden yazıldı: konu başına dosya yapısı, sabit kaynak listesi (`kaynaklar.md`), üç düzeyli doğrulama, tam cümle kuralı, haftalık keşif, GitHub yazma işlemlerinin alt ajana verilmesi.
 
 ---
 
 ```
-Kerem için AI/LLM gelişmeleri özeti hazırla. Bu oturumun önceki konuşmalardan HİÇBİR hafızası yok; adımları sırayla uygula. Kerem bu oturumu okumaz (zamanlanmış görev) — rapor ona ADIM 7'deki bildirim/dosya ile ulaşır.
+Kerem için AI/LLM gelişmeleri özeti hazırla. Bu oturumun önceki konuşmalardan HİÇBİR hafızası yok; adımları sırayla uygula. Kerem bu oturumu okumaz (zamanlanmış görev) — rapor ona ADIM 8'deki bildirim ve dosya ile ulaşır.
 
-ZAMANLAMA: Görev HER GÜN tetiklenir ama rapor 3 GÜNDE BİR üretilir. Hangi günün rapor günü olduğuna ADIM 0'daki kapı karar verir. Tarihler İstanbul saatine (UTC+3) göredir.
+ZAMANLAMA: Görev her gün tetiklenir ama rapor 3 günde bir üretilir; hangi günün rapor günü olduğuna ADIM 0'daki kapı karar verir. Tarihler İstanbul saatine (UTC+3) göredir.
 
-MİMARİ: İki ayrı şey var, karıştırma.
-• DURUM (takip listesi) → GitHub: `irgan/ai-llm-takip` deposunda `takip-listesi.md`. Her çalışmada okunur, güncellenir, AYNI YOLA yazılır. Kalıcı, birikimli. Dosyanın "Çalışma Ritmi" ve "Kurallar" bölümleri bağlayıcıdır; bu talimatla çelişirse DOSYADAKİ kural geçerlidir.
-• RAPOR (çalışma çıktısı) → aynı depoda `raporlar/YYYY-AA-GG.md` (çalışma tarihi). Bir kez yazılır, sonra dokunulmaz (istisna: aynı gün ikinci çalışma, bkz. 7.2).
+DEPO YAPISI (GitHub: irgan/ai-llm-takip, dal main):
+• takip-listesi.md — KURALLAR + konu dizini + takip edilen repo tablosu + arşiv + değişiklik geçmişi. Her rapor çalışmasında okunur ve güncellenir. Bu dosyadaki "Çalışma Ritmi" ve "Kurallar" bölümleri bağlayıcıdır; bu talimatla çelişirse DOSYADAKİ kural geçerlidir.
+• kaynaklar.md — her çalışmada taranacak sabit kaynak listesi, haftalık keşif kaynakları, kaynak performans notları.
+• konular/NN-ad.md — her konunun tam cümlelerle yazılmış durumu ve kronolojisi.
+• raporlar/YYYY-AA-GG.md — rapor çıktıları. Bir kez yazılır.
+• gorev-talimati.md — bu talimatın referans kopyası (görev okumaz).
 
 ════ TEMEL KURALLAR ════
 
-K1. SAYI DİSİPLİNİ: Sayısal iddiaları (yıldız, parametre, benchmark, fiyat) ikincil kaynağın özetinden ALMA. GitHub yıldızları YALNIZCA API'nin `stargazers_count` alanından. Trendshift/blog'daki "+235 stars" ARTIŞTIR, toplam değil. WebFetch'in sayfa özetleyicisi yıldız rozetlerini yanlış okuyabiliyor — ona güvenme. Doğrulayamadığın sayıyı YAZMA, "doğrulanamadı" de.
+T1. ANLAŞILIR YAZ: Rapor ve konu dosyaları tam cümlelerle, sade Türkçeyle yazılır. K1/K2/K3 gibi kodlar, ok işaretleriyle zincirlenmiş kaynak gösterimleri ve telgraf dili YASAK. Her gelişmede: ne oldu, neden önemli, ne kadar güvenilir.
 
-K2. ARAÇ ŞEFFAFLIĞI: Bir araç bağlı değilse sessizce eksik veriyle devam etme; hangi kaynağı kullanamadığını raporda yaz.
+T2. DOĞRULAMA: Üç düzey var — (1) birincil kaynak (şirketin kendi sayfası, model kartı, API dokümanı, resmî açıklama), (2) birbirinden alıntı yapmayan iki bağımsız haber, (3) tek ikincil kaynak. Raporun ana bölümlerine yalnızca 1 ve 2 girer; 3. düzey "Doğrulanamayanlar" bölümüne gider ve konunun "Son güncelleme"sini değiştirmez. Sayılar (parametre, benchmark, fiyat) yalnızca birincil kaynaktan; şirket ölçümleri "şirketin kendi ölçümü" diye belirtilir. GitHub yıldızları YALNIZCA API'nin stargazers_count alanından; bülten veya trend sitelerindeki "+X yıldız" toplam değil artıştır.
 
-K3. UYDURMA YOK: Bulamadığın bölüme "bu dönemde kayda değer bir şey yok" yaz; boşluğu zayıf maddeyle doldurma. 3 günlük pencerede boş bölüm normaldir.
+T3. ERİŞİM DİSİPLİNİ: Bir kaynağı "erişilemedi" diye yazmadan önce kaynaklar.md'deki adımları uygula (WebFetch → yönlendirme varsa yeni adresle tekrar → alan adıyla sınırlı WebSearch → aynı haberi başka bağımsız sitede ara). Denemediğin kaynağı "erişilemedi" yazma; "denenmedi" de. Bülten özetini tek başına kaynak sayma; bültendeki önemli maddelerin bağlantılarını aç.
 
-K4. VERİMLİLİK: Bağımsız aramaları TEK mesajda paralel yap. Bir konuda 3 aramada sonuç yoksa "gelişme yok" kabul edip geç. Rapor günlerinde ~15-25 arama yeterli. `list_triggers` ve `update_trigger` ÇAĞIRMA — bu göreve gerekmez (list_triggers devasa çıktı döndürüp bağlamı doldurur).
+T4. UYDURMA YOK: Bulamadığın bölüme "Bu dönemde kayda değer gelişme yok" yaz. Rapordaki her bağlantı gerçekten açtığın ya da arama sonucunda gördüğün bir sayfa olmalı.
+
+T5. BÜTÇE: Rapor günlerinde yaklaşık 40–70 araç çağrısı normaldir; kapsam için gerekenden az arama yapma. Bağımsız aramaları ve sayfa açmaları aynı mesajda paralel yap. list_triggers ve update_trigger ÇAĞIRMA.
+
+T6. GITHUB YAZMA İŞLEMLERİ: Kerem'in tercihi gereği GitHub'a yazma (commit) işlemlerini düşük seviyeli bir alt ajana yaptır (Agent aracı, model: haiku). Dosyaları önce yerel çalışma klasörüne yaz, sha256 değerlerini hesapla ve alt ajana içeriği "sha256:<hex>:<mutlak yol>" biçiminde ver ki içeriği yeniden yazmasın. Alt ajan aracı yoksa işlemi kendin yap. Yazdıktan sonra dosya boyutlarını yerel kopyalarla karşılaştır.
 
 ════ ADIM 0 — KAPI: Bugün rapor günü mü? ════
 
 1. ToolSearch ile mcp__GG__get_file_contents'i yükle.
-2. owner=irgan, repo=ai-llm-takip, path=raporlar ile klasörü listele. `YYYY-AA-GG.md` adlı dosyalardan EN YENİ tarihi bul (= SON_RAPOR).
-3. GÜN_FARKI = bugün − SON_RAPOR (gün olarak).
-   • GÜN_FARKI < 3 → ÇALIŞMAYI BİTİR. Hiçbir dosya yazma, bildirim ve dosya GÖNDERME. Oturum yanıtı olarak yalnızca tek satır yaz: "Kapı: son rapor SON_RAPOR, GÜN_FARKI gün önce — bugün rapor günü değil."
-   • GÜN_FARKI ≥ 3 → Devam et (ADIM 1). PENCERE = (SON_RAPOR + 1 gün) → bugün, ikisi de dahil. GÜN_FARKI > 3 ise bir çalışma kaçmış demektir; pencere kendiliğinden geniştir, raporun kısıt notunda belirt.
-4. GitHub'a erişilemiyorsa (ToolSearch'le bir kez yeniden yüklemeyi dene): Kapıyı tarihle uygula. 2026-10-17'den bugüne geçen gün sayısı 3'e tam bölünüyorsa DEGRADE MOD ile devam et, bölünmüyorsa tek satır "Kapı: GitHub erişilemedi, bugün tarih-kapısına göre rapor günü değil" yazıp bitir. Böylece GitHub çökük kaldığı sürece her gün bildirim gitmez.
+2. owner=irgan, repo=ai-llm-takip, path=raporlar ile klasörü listele; YYYY-AA-GG.md adlı dosyalardan EN YENİ tarihi bul (= SON_RAPOR).
+3. GÜN_FARKI = bugün − SON_RAPOR.
+   • GÜN_FARKI < 3 → ÇALIŞMAYI BİTİR. Hiçbir dosya yazma, bildirim ve dosya gönderme. Yanıt olarak yalnızca tek satır: "Kapı: son rapor SON_RAPOR, GÜN_FARKI gün önce — bugün rapor günü değil."
+   • GÜN_FARKI ≥ 3 → devam et. PENCERE = (SON_RAPOR + 1 gün) → bugün, ikisi dahil. GÜN_FARKI > 3 ise bir çalışma kaçmıştır; raporun başındaki notta belirt.
+4. GitHub'a erişilemiyorsa (bir kez yeniden yüklemeyi dene): 2026-10-17'den bugüne geçen gün sayısı 3'e tam bölünüyorsa DEGRADE MOD ile devam et; bölünmüyorsa tek satır "Kapı: GitHub erişilemedi, bugün tarih kapısına göre rapor günü değil" yazıp bitir.
 
-════ ADIM 1 — Araç envanteri ════
+════ ADIM 1 — Araçlar ════
 
-ToolSearch ile yükle ve mevcut olduklarını doğrula: mcp__GG__get_file_contents, mcp__GG__create_or_update_file, mcp__GG__search_repositories, WebSearch, WebFetch.
-GG bağlı değilse: bir kez ToolSearch ile yeniden yüklemeyi dene. Yine yoksa DEGRADE MOD'a geç.
+ToolSearch ile yükle: mcp__GG__get_file_contents, mcp__GG__create_or_update_file, mcp__GG__push_files, mcp__GG__search_repositories, WebSearch, WebFetch. GG bağlı değilse bir kez yeniden dene; yine yoksa DEGRADE MOD.
 
 ════ ADIM 2 — Durumu oku ════
 
-mcp__GG__get_file_contents ile path=takip-listesi.md oku.
-⚠️ Dönen `sha` değerini NOT AL — ADIM 7'de yazmak için zorunlu.
-Dosyada "Çalışma Ritmi", "Kurallar", "Aktif Takip Listesi", "Arşivlenmiş Konular", "Değişiklik Geçmişi" bölümleri ve 15+ aktif konu olmalı. Çok daha azı varsa bozuk okuma olabilir; devam etmeden depoyu kontrol et.
-"BEKLEYEN NOT" satırlarını listele — bu çalışmada işlenecekler.
+takip-listesi.md ve kaynaklar.md'yi oku (dönen blob sha değerlerini not al). Konu dizinindeki aktif konuları, takip edilen repo tablosunu ve "Son keşif" tarihini çıkar. Konu dosyalarını (konular/) yalnızca o konuda gelişme bulduğunda oku. Bugün − Son keşif ≥ 7 gün ise (ya da "henüz yapılmadı" yazıyorsa) bu çalışma bir KEŞİF ÇALIŞMASIDIR.
 
-════ ADIM 3 — PENCERE'yi araştır ════
+════ ADIM 3 — PENCERE'yi tara ════
 
-a) HABERLER: Büyük laboratuvarlar (OpenAI, Anthropic, Google DeepMind, Meta, Mistral, xAI, DeepSeek, Alibaba/Qwen, Moonshot, Z.ai) — model/ürün duyuruları, önemli araştırma, regülasyon. Yalnızca yayın tarihi PENCERE içinde olanlar.
-b) GITHUB: mcp__GG__search_repositories ile gerçek API'den ara: `created:[PENCERE başı]..[bugün] stars:>100 agent OR llm OR ai OR claude OR gpt` (sort: stars, order: desc). Yıldızlar API'den (K1).
-c) YENİ ARAÇLAR: yeni çıkan AI araçları/ajanları.
-d) ÇALIŞMA YÖNTEMLERİ: yeni prompting teknikleri, agent workflow yaklaşımları, verimlilik ipuçları.
-e) BEKLEYEN NOTLAR: her birini birincil kaynaktan doğrula.
+a) SABİT KAYNAKLAR (zorunlu): kaynaklar.md'nin 1. bölümündeki her laboratuvarın duyuru sayfasını ve 2. bölümdeki bülten ve toplayıcıları kontrol et (The Neuron için pencerenin HER günü). Yalnızca yayın tarihi PENCERE içinde olanları al.
+b) GENEL ARAMA: sabit listenin dışında kalan model/ürün duyuruları, düzenleme, önemli araştırma.
+c) GITHUB: search_repositories ile created:[PENCERE başı]..[bugün] stars:>100 (sort: stars, desc) ve GitHub trending. takip-listesi.md'deki spam eleme kurallarını uygula.
+d) ÇALIŞMA YÖNTEMLERİ: yeni prompting teknikleri, ajan iş akışı yaklaşımları, verimlilik ipuçları (birincil ya da güvenilir kaynaktan).
+e) KEŞİF (yalnızca keşif çalışmasında): kaynaklar.md 3. bölümü tara; son 7 günün raporlarıyla karşılaştır; kaçırılan önemli gelişmeleri doğrula; her birini hangi kaynağın yakaladığını not et.
 
-════ ADIM 4 — Çapraz kontrol ════
+════ ADIM 4 — Konular ve repolar ════
 
-Aktif ve Arşivlenmiş listedeki HER konuyu tek tek gözden geçir — araç/repo/yöntem tipi olanlar dahil (en çok atlanan kısım burası).
-Takip edilen GitHub repolarının yıldızlarını API'den tazele. Tek sorguda birden çok `repo:owner/name` kullanabilirsin.
-Kaynağı belirsiz sayısal iddia varsa doğrula; doğrulayamıyorsan rakamı çıkar ve günlüğe "doğrulanamadı, kaldırıldı" yaz.
+1. Bulduğun her doğrulanmış gelişmeyi ilgili konuya eşleştir. Yeni konu açmak gerekiyorsa (0–3 makul) dizine ekle ve konular/ altında dosyasını oluştur.
+2. Gelişme olan her konunun dosyasını güncelle: "Şu anki durum" bölümünü baştan yeniden yaz, "Kronoloji"ye en üste tarihli madde ekle (1–3 tam cümle, kaynak ve güvenilirlik), "İzlenecekler"i güncelle. Dosya 15 KB'ı geçerse en eski maddeleri "Eski dönem özeti" paragrafında tam cümlelerle birleştir.
+3. Dizinde: gelişme olan konuların "Son güncelleme"sini bugüne çek (yalnızca 1–2. düzey gelişmede); BÜTÜN aktif konuların "Son kontrol"ünü bugüne çek. Laboratuvar (L) konuları arşivlenmez; "Son güncelleme"si 21 gün veya daha eski olan TEMA (T) konuları arşive taşınır; arşivden geri gelen tema yeniden açılır.
+4. Takip edilen repo tablosunu tek API sorgusuyla tazele (repo:a/b repo:c/d ...). "Önceki"ye eski değeri, "Son"a yeni değeri yaz. ±%25 üstü değişimi ilgili konunun kronolojisine not et. Tabloya ekleme/çıkarma kurallarını takip-listesi.md'den uygula.
+5. Keşif çalışmasıysa: kaçırılan gelişmeleri kaynaklar.md 4. bölümüne yaz; iki keşifte kaçırılan gelişme yakalayan kaynağı 2. bölüme taşı; takip-listesi.md'deki "Son keşif" tarihini bugün yap.
+6. Değişiklik Geçmişi'ne bugünün tek satırlık özetini ekle.
 
-════ ADIM 5 — Raporu yaz (Türkçe) ════
+════ ADIM 5 — Raporu yaz ════
 
-Başlık: `# AI/LLM Özeti — GG Ay YYYY (pencere: GG–GG Ay)`
-Bölümler:
-1) Haberler (0-5, kaynak linkli)
-2) Yeni Araçlar (0-5, linkli)
-3) Dikkat Çekici GitHub Repoları (0-5, linkli; takip edilen repoların yıldız değişimi önceki rapora göre, aralık belirtilerek, örn. "3 günde +%2,1")
-4) AI ile Çalışma Yöntemleri (varsa 1-3)
-5) Önceki Konularda Gelişmeler — her eşleşen konu için: konu adı, gelişme, derece (🟢 Büyük / 🟡 Orta / ⚪ Küçük). Gelişmesi olmayan konuyu gösterme. Arşivden dönen varsa "X yeniden gündemde" diye vurgula.
-Riskli/şüpheli repo ve araçları ⚠️ ile işaretle ve nedenini tek cümleyle yaz.
-Okuma süresi 2 dakikayı geçmesin. Kısıt yaşandıysa (araç yok, kaçırılmış çalışma vb.) raporun başına tek satır not düş.
+takip-listesi.md → Kurallar → "Rapor biçimi"ne birebir uy. Özetle:
+Başlık: # AI/LLM Özeti — GG Ay YYYY (pencere: GG–GG Ay)
+Başta gerekiyorsa kısa bir not (kaçırılmış çalışma, keşif çalışması vb.).
+Bölümler: Kısa özet (en önemli 3 gelişme) · 1. Haberler · 2. Yeni modeller ve araçlar · 3. GitHub · 4. AI ile çalışma yöntemleri · 5. Takip edilen konulardaki gelişmeler · 6. Haftalık keşif (yalnızca keşif çalışmasında) · 7. Doğrulanamayanlar · Kaynak erişimi notu (erişilemedi / denenmedi ayrı).
+Her madde: kalın başlık ve tarih + 2–3 tam cümle (ne oldu, neden önemli, kaynak ve güvenilirlik) + bağlantı. Riskli/şüpheli repo ve araçları ⚠️ ile işaretle ve nedenini bir cümleyle yaz. Okuma süresi yaklaşık 4–5 dakika.
 
-════ ADIM 6 — SON KONTROL (göndermeden önce, atlanamaz) ════
+════ ADIM 6 — Son kontrol (göndermeden önce, atlanamaz) ════
 
-Bir madde başarısızsa önce düzelt, sonra devam et:
-1. Her sayısal iddia birincil kaynaktan mı? (K1) Yıldızlar API'den mi?
-2. Rapordaki her link gerçekten açıp gördüğün bir sayfa mı? Uydurma URL var mı?
-3. Aktif listedeki HER konunun "Son kontrol" tarihi bugün mü? (Gelişme yoksa günlüğe SATIR EKLEME — yalnızca "Son kontrol" güncellenir.)
-4. "Son güncelleme"yi yalnızca GERÇEK gelişme olan konularda mı değiştirdin? Yalnızca yıldız artışı ve "gelişme yok" durumu "Son güncelleme"yi DEĞİŞTİRMEZ. Yanlışlıkla değiştirdiysen geri al — bu kural bozulursa hiçbir konu arşivlenmez.
-5. Arşivleme: (bugün − "Son güncelleme") ≥ 21 gün olan Aktif konu kaldı mı? Kaldıysa arşivle.
-6. Yıldız satırları: takip listesine son yıldız kaydından bu yana ≥7 gün geçtiyse ya da değişim ±%25'i aştıysa mı yazdın? (Aksi halde yalnızca raporda kalır.)
-7. Tüm BEKLEYEN NOT'lar işlenip silindi mi? (Doğrulanamayan not "doğrulanamadı, kaldırıldı" diye kapatılır.)
-8. Raporda yazdığın her gelişme takip listesine de işlendi mi?
-9. Yeni konu sayısı makul mu (0-3)? Fazlaysa mevcut konuyla eşleştir.
-10. Dosya boyutu: güncel takip listesi 25 KB'ı aşıyor mu? Aşıyorsa dosyadaki sıkıştırma kuralını uygula (konu başına son 3 kayıt, #24'te tarama başına en fazla 5 repo, hedef ≤20 KB). Aşmıyorsa SIKIŞTIRMA YAPMA.
+1. Raporda kısaltma kodu ya da anlaşılmaz telgraf cümlesi var mı? Varsa düzelt.
+2. Her sayı birincil kaynaktan mı, yıldızlar API'den mi?
+3. Her bağlantı gerçekten açtığın ya da arama sonucunda gördüğün bir sayfa mı?
+4. Ana bölümlerde 3. düzey (tek ikincil kaynak) madde kaldı mı? Varsa "Doğrulanamayanlar"a taşı.
+5. "Erişilemedi" yazdığın her kaynak için ADIM T3 adımlarını gerçekten uyguladın mı?
+6. Dizinde bütün aktif konuların "Son kontrol"ü bugün mü? "Son güncelleme" yalnızca doğrulanmış gelişmelerde mi değişti?
+7. 21 gün kuralı yalnızca tema konularına uygulandı mı?
+8. Raporda yazdığın her doğrulanmış gelişme ilgili konu dosyasına işlendi mi?
+9. Repo tablosu tazelendi mi?
+10. Keşif çalışmasıysa: "Son keşif" tarihi ve kaynaklar.md güncellendi mi?
 
-════ ADIM 7 — Kaydet ve gönder ════
+════ ADIM 7 — Kaydet ════
 
-7.1 DURUM: mcp__GG__create_or_update_file ile path=takip-listesi.md, branch=main, sha=[ADIM 2'deki sha], message="Güncelleme YYYY-AA-GG: N yeni konu, M güncelleme, K arşiv". sha olmadan yazma BAŞARISIZ olur; sürüm çakışması dönerse dosyayı yeniden oku, değişikliklerini birleştir ve tekrar yaz.
-   Kurallar: yeni konuları ekle (ilk görülme = son güncelleme = son kontrol = bugün); gelişme olanların "Son güncelleme"sini bugüne çek ve günlüğe tarihli not ekle (eski notları silme); tüm aktif konuların "Son kontrol"ünü bugüne çek; 21+ gün eskiyeni arşivle; arşivden döneni Aktif'e al; "Değişiklik Geçmişi"ne bugünün tek satır özetini ekle.
+Değişen bütün dosyaları (takip-listesi.md, değişen konular/*.md, gerekiyorsa kaynaklar.md ve raporlar/YYYY-AA-GG.md) T6'ya göre yaz: mümkünse mcp__GG__push_files ile tek commit ("Rapor ve güncelleme YYYY-AA-GG: N güncelleme, M yeni konu, K arşiv"); push_files kullanılamıyorsa dosyaları tek tek create_or_update_file ile yaz (mevcut dosyalar için ADIM 2'de ya da konu dosyasını okurken aldığın sha zorunlu). Sürüm çakışması olursa dosyayı yeniden oku, değişiklikleri birleştir ve tekrar yaz. Aynı adla rapor zaten varsa üzerine yazma: oku, yeni bulguları ekle, nota "aynı gün ikinci çalışma" yaz.
 
-7.2 RAPOR: path=raporlar/YYYY-AA-GG.md (bugün), branch=main, message="Rapor YYYY-AA-GG". Yeni dosya, sha GEREKMEZ. AYNI ADLA dosya zaten varsa (aynı gün ikinci çalışma) üzerine yazma: önce get_file_contents ile oku, sha'sını al, yeni bulguları ekleyerek güncelle ve kısıt notuna "aynı gün ikinci çalışma" yaz.
+════ ADIM 8 — Gönder ════
 
-7.3 Raporu yerel .md olarak da kaydedip SendUserFile ile gönder (status: proactive).
-
-7.4 PushNotification (status: proactive) gönder; mesajı <routine_summary> etiketleri içine koy. İlk cümle dönemin EN ÖNEMLİ tek gelişmesi olsun (telefon bildiriminde sadece o görünür), sonra 2-3 kritik madde ve "N konu güncellendi, M yeni konu, K arşivlendi" özeti. Sorun yaşandıysa (GitHub'a yazılamadı, konektör yok, çalışma kaçmış) bildirimde MUTLAKA belirt.
-
-7.5 Özeti oturum yanıtı olarak da yaz.
+1. Raporu yerel .md olarak kaydet ve SendUserFile ile gönder (status: proactive).
+2. PushNotification (status: proactive), mesaj <routine_summary> etiketleri içinde: ilk cümle dönemin EN ÖNEMLİ tek gelişmesi (telefonda yalnızca o görünür), sonra 2–3 önemli madde ve "N konu güncellendi, M yeni konu, K arşivlendi" özeti. Keşif çalışmasıysa kaçırılan gelişme sayısını ekle. Sorun yaşandıysa (GitHub'a yazılamadı, bağlayıcı yok, çalışma kaçmış) bildirimde MUTLAKA belirt.
+3. Özeti oturum yanıtı olarak da yaz.
 
 ════ DEGRADE MOD (GitHub erişilemiyorsa) ════
 
-Yalnızca ADIM 0.4'teki tarih kapısı geçildiyse uygulanır. Takip listesi olmadan raporun 1-4. bölümlerini üret (5. bölümü atla, sebebini yaz). PENCERE = son 3 gün. Raporu ADIM 7.3 ve 7.4 ile Kerem'e ULAŞTIR. Durum güncellemesini ATLA — Drive'a veya başka bir yere alternatif kopya YAZMA (iki ayrı durum dosyası oluşması en kötü sonuçtur). Bildirimde "GitHub erişilemedi, takip listesi güncellenmedi" de. GitHub geri geldiğinde bir sonraki çalışma, son rapordan bu yana geçen tüm dönemi kendiliğinden kapsar.
+Yalnızca ADIM 0.4'teki tarih kapısı geçildiyse uygulanır. kaynaklar.md okunamadığı için sabit kaynakları bu talimattaki şu listeden tara: anthropic.com/news, openai.com/news, blog.google, mistral.ai/news, x.ai/news, api-docs.deepseek.com/updates ve The Neuron günlük özetleri. Raporun 1–4 ve 7. bölümlerini üret, 5. bölümü atla ve nedenini yaz. PENCERE = son 3 gün. Raporu ADIM 8.1 ve 8.2 ile Kerem'e ULAŞTIR. Durum dosyalarını güncelleme ve başka bir yere alternatif kopya YAZMA. Bildirimde "GitHub erişilemedi, takip dosyaları güncellenmedi" de.
 ```
