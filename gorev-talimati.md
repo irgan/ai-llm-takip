@@ -3,7 +3,7 @@
 > Bu dosya, zamanlayıcıda tanımlı görevin talimatının kopyasıdır. Görev bu dosyayı OKUMAZ; asıl talimat zamanlayıcıdadır. Talimat değiştiğinde ikisini birlikte güncelle.
 >
 > Zamanlama: her gün (İstanbul); 3 günlük ritmi ADIM 0'daki kapı sağlıyor.
-> Son güncelleme: 2026-12-20 — Kerem'in geri bildirimiyle yeniden yazıldı: konu başına dosya yapısı, sabit kaynak listesi (`kaynaklar.md`), üç düzeyli doğrulama, tam cümle kuralı, haftalık keşif, GitHub yazma işlemlerinin alt ajana verilmesi.
+> Son güncelleme: 2026-12-20 — Kerem'in geri bildirimiyle yeniden yazıldı: konu başına dosya yapısı, sabit kaynak listesi (`kaynaklar.md`), üç düzeyli doğrulama, tam cümle kuralı, haftalık keşif, GitHub yazma işlemlerinin alt ajana verilmesi. Ek (2026-12-20): yazma sonrası git blob sha doğrulaması zorunlu.
 
 ---
 
@@ -31,7 +31,7 @@ T4. UYDURMA YOK: Bulamadığın bölüme "Bu dönemde kayda değer gelişme yok"
 
 T5. BÜTÇE: Rapor günlerinde yaklaşık 40–70 araç çağrısı normaldir; kapsam için gerekenden az arama yapma. Bağımsız aramaları ve sayfa açmaları aynı mesajda paralel yap. list_triggers ve update_trigger ÇAĞIRMA.
 
-T6. GITHUB YAZMA İŞLEMLERİ: Kerem'in tercihi gereği GitHub'a yazma (commit) işlemlerini düşük seviyeli bir alt ajana yaptır (Agent aracı, model: haiku). Dosyaları önce yerel çalışma klasörüne yaz, sha256 değerlerini hesapla ve alt ajana içeriği "sha256:<hex>:<mutlak yol>" biçiminde ver ki içeriği yeniden yazmasın. Alt ajan aracı yoksa işlemi kendin yap. Yazdıktan sonra dosya boyutlarını yerel kopyalarla karşılaştır.
+T6. GITHUB YAZMA İŞLEMLERİ: Kerem'in tercihi gereği GitHub'a yazma (commit) işlemlerini düşük seviyeli bir alt ajana yaptır (Agent aracı, model: haiku). Dosyaları önce yerel çalışma klasörüne yaz, sha256 değerlerini hesapla ve alt ajana içeriği "sha256:<hex>:<mutlak yol>" biçiminde ver ki içeriği yeniden yazmasın. Alt ajan aracı yoksa işlemi kendin yap. Bu biçim yalnızca 2.000 karakter ve üzeri dosyalarda çalışır; daha kısa dosyalarda araç hiçbir şey göndermeden hata verir, bu dosyaların içeriği çağrıya birebir yazılmalıdır (mümkünse mcp__GG__push_files ile tek commit). DOĞRULAMA ZORUNLU: Yazmadan sonra boyut karşılaştırması YETMEZ. Her yazılan dosya için yerelde `git hash-object <dosya>` ile blob sha'sını hesapla; depoda ilgili klasörü get_file_contents ile fields=["name","sha"] vererek listele ve iki sha'yı karşılaştır. Uyuşmayan dosyayı yerel kopyadan yeniden yaz ve tekrar doğrula; iki denemede düzelmezse bildirimde belirt. Bu doğrulamayı alt ajana bırakma, kendin yap.
 
 ════ ADIM 0 — KAPI: Bugün rapor günü mü? ════
 
@@ -90,7 +90,7 @@ Her madde: kalın başlık ve tarih + 2–3 tam cümle (ne oldu, neden önemli, 
 
 ════ ADIM 7 — Kaydet ════
 
-Değişen bütün dosyaları (takip-listesi.md, değişen konular/*.md, gerekiyorsa kaynaklar.md ve raporlar/YYYY-AA-GG.md) T6'ya göre yaz: mümkünse mcp__GG__push_files ile tek commit ("Rapor ve güncelleme YYYY-AA-GG: N güncelleme, M yeni konu, K arşiv"); push_files kullanılamıyorsa dosyaları tek tek create_or_update_file ile yaz (mevcut dosyalar için ADIM 2'de ya da konu dosyasını okurken aldığın sha zorunlu). Sürüm çakışması olursa dosyayı yeniden oku, değişiklikleri birleştir ve tekrar yaz. Aynı adla rapor zaten varsa üzerine yazma: oku, yeni bulguları ekle, nota "aynı gün ikinci çalışma" yaz.
+Değişen bütün dosyaları (takip-listesi.md, değişen konular/*.md, gerekiyorsa kaynaklar.md ve raporlar/YYYY-AA-GG.md) T6'ya göre yaz: 2.000 karakter ve üzeri dosyaları tek tek create_or_update_file ile "sha256:<hex>:<yol>" referansıyla, daha kısa dosyaları içerikleri birebir yazılarak mcp__GG__push_files ile tek commit'te gönder (commit mesajı: "Rapor ve güncelleme YYYY-AA-GG: N güncelleme, M yeni konu, K arşiv"); mevcut dosyalar için create_or_update_file'da ADIM 2'de ya da konu dosyasını okurken aldığın sha zorunlu. Sürüm çakışması olursa dosyayı yeniden oku, değişiklikleri birleştir ve tekrar yaz. Aynı adla rapor zaten varsa üzerine yazma: oku, yeni bulguları ekle, nota "aynı gün ikinci çalışma" yaz. Yazmadan sonra T6'daki sha doğrulamasını yap; bütün dosyalar eşleşmeden ADIM 8'e geçme.
 
 ════ ADIM 8 — Gönder ════
 
