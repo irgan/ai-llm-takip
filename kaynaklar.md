@@ -56,4 +56,7 @@ Amaç: sabit listenin kaçırdığı gelişmeleri bulmak.
 
 Keşif çalışması, sabit listenin kaçırdığı bir gelişmeyi bulduğunda buraya bir satır ekler: tarih, kaçırılan gelişme, onu yakalayan kaynak. Aynı kaynak iki ayrı keşifte kaçırılan gelişme yakalarsa, o kaynak 2. bölüme (her çalışmada zorunlu) taşınır.
 
-- (henüz kayıt yok)
+- 2026-12-22 (ilk keşif): Pluto Security'nin VS Code türevi yapay zekâ IDE'lerindeki "klasörü aç, kod çalışsın" bulgusu (21 Aralık) — yakalayan: AI Daily (daily.rclabs.in; sabit listede yok). TechCrunch ve The Decoder'ın taranan sayfalarında görmedim. Sayaç: AI Daily 1.
+- 2026-12-22 (ilk keşif): Gemini Helium (18 Aralık), Gemini Titanium (16 Aralık), Anthropic'in 18 Aralık "araştırma güvenceleri" duyurusu, Thinking Machines TinkerBench (18 Aralık) ve Tencent Hy sayfasındaki Hy Image 3.5 / matematik çalışması — bunlar sabit listedeki laboratuvar sayfalarında zaten vardı; önceki çalışmada taranmadığı için 19 Aralık raporunda yer almamıştı. Kaynak değişikliği gerekmiyor, yalnızca "her çalışmada gerçekten tara" disiplini.
+- 2026-12-22: The Independent AI (theindependentai.com) sabit listede yok; sayfaları açılmadı (istemci hatası), yalnızca arama özetinde başlıklar görüldü (JFrog/skills.sh, OpenHands satın alması gibi birincil kaynağı bulunamayan iddialar). Güvenilirlik düşük; listeye alma.
+- 2026-12-22: The Neuron günlük sayfaları (theneuron.ai/digest/...) 20–22 Aralık için istemci hatası verdi; alan adıyla sınırlı arama theneuron.ai/news ve /newsletter sayfalarını buldu. Bu adresler günlük sayfa yerine kullanılabilir.
