@@ -9,7 +9,7 @@ Bu dosya AI/LLM özeti otomasyonunun **dizin ve kural dosyasıdır**. Her rapor 
 - **Tetikleme:** Zamanlayıcı her gün tetiklenir; rapor 3 günde bir üretilir. `raporlar/` klasöründeki en son tarihli dosyadan bu yana 3 gün geçmediyse çalışma hiçbir şey yazmadan biter.
 - **`raporlar/` klasöründe yalnızca `YYYY-AA-GG.md` dosyaları bulunur.** Kapı en son tarihi bu dosya adlarından okur.
 - **Tarama penceresi:** son rapor tarihinden sonraki gün → çalışma günü (dahil). Çalışma kaçarsa pencere kendiliğinden genişler; bu, raporun başındaki notta yazılır.
-- **Haftalık keşif:** Son keşif tarihinden bu yana 7 gün veya daha fazla geçtiyse, o rapor çalışmasında ek olarak keşif yapılır (bkz. Kurallar → Haftalık keşif). **Son keşif: henüz yapılmadı** (ilk keşif bir sonraki rapor çalışmasında yapılacak).
+- **Haftalık keşif:** Son keşif tarihinden bu yana 7 gün veya daha fazla geçtiyse, o rapor çalışmasında ek olarak keşif yapılır (bkz. Kurallar → Haftalık keşif). **Son keşif: 2026-12-22** (bir sonraki keşif 2026-12-29 veya sonrasındaki ilk rapor çalışması).
 - **GitHub erişilemezse:** 2026-10-17'den bu yana geçen gün sayısı 3'e tam bölünen günlerde, takip dosyaları olmadan bir rapor üretilir; dosyalar güncellenmez, başka yere kopya yazılmaz.
 - **Aynı gün ikinci çalışma:** mevcut rapor silinmez; yeni bulgularla güncellenir ve başındaki nota "aynı gün ikinci çalışma" eklenir.
 
@@ -71,52 +71,53 @@ Tip: L = laboratuvar (kalıcı), T = tema. "Son kontrol" her rapor çalışması
 
 | # | Konu | Tip | İlk görülme | Son güncelleme | Son kontrol | Dosya |
 |---|---|---|---|---|---|---|
-| 2 | Anthropic (Claude modelleri, ürünler, şirket) | L | 2026-07-27 | 2026-12-19 | 2026-12-19 | konular/02-anthropic.md |
-| 3 | Google / DeepMind (Gemini ailesi) | L | 2026-07-27 | 2026-12-19 | 2026-12-19 | konular/03-google-gemini.md |
-| 6 | Alibaba / Qwen | L | 2026-07-27 | 2026-12-10 | 2026-12-19 | konular/06-qwen.md |
-| 13 | DeepSeek (V4 ailesi, Harness) | L | 2026-08-07 | 2026-12-16 | 2026-12-19 | konular/13-deepseek.md |
-| 26 | OpenAI (GPT-6 ailesi, ürünler) | L | 2026-07-27 | 2026-12-19 | 2026-12-19 | konular/26-openai.md |
-| 28 | Meta (Muse ailesi) | L | 2026-07-27 | 2026-12-19 | 2026-12-19 | konular/28-meta.md |
-| 29 | Mistral AI | L | 2026-09-14 | 2026-12-19 | 2026-12-19 | konular/29-mistral.md |
-| 30 | xAI / SpaceXSI (Grok, Grok Build) | L | 2026-07-27 | 2026-12-10 | 2026-12-19 | konular/30-xai-grok.md |
-| 32 | Z.ai / Zhipu (GLM) | L | 2026-09-21 | 2026-12-04 | 2026-12-19 | konular/32-zai-glm.md |
-| 38 | Moonshot (Kimi) | L | 2026-07-27 | 2026-11-28 | 2026-12-19 | konular/38-kimi.md |
-| 44 | MiniMax | L | 2026-08-31 öncesi | 2026-12-07 | 2026-12-19 | konular/44-minimax.md |
-| 46 | Tencent Hunyuan | L | 2026-11-22 | 2026-11-28 | 2026-12-19 | konular/46-tencent-hunyuan.md |
-| 52 | Perplexity | L | 2026-12-20 | 2026-12-19 | 2026-12-20 | konular/52-perplexity.md |
-| 53 | Microsoft (MAI modelleri, Copilot, araştırma) | L | 2026-12-20 | 2026-10-17 | 2026-12-20 | konular/53-microsoft.md |
-| 12 | AI ajan güvenliği (açıklar, tedarik zinciri, savunma) | T | 2026-08-07 | 2026-12-16 | 2026-12-19 | konular/12-ajan-guvenligi.md |
-| 24 | GitHub taramaları (yeni repolar ve spam desenleri) | T (kalıcı süreç) | 2026-08-10 | 2026-12-19 | 2026-12-19 | konular/24-github-taramalari.md |
-| 33 | Sürekli çalışan kişisel/iş ajanları | T | 2026-10-05 | 2026-12-13 | 2026-12-19 | konular/33-surekli-ajanlar.md |
-| 34 | Frontier güvenlik olayları ve düzenleme | T | 2026-09-28 | 2026-12-19 | 2026-12-19 | konular/34-guvenlik-duzenleme.md |
-| 35 | ABD açık ağırlıklı model yarışı | T | 2026-10-17 | 2026-12-16 | 2026-12-19 | konular/35-abd-acik-agirlik.md |
-| 39 | AI ile matematik ve bilimsel keşif | T | 2026-10-29 | 2026-12-19 | 2026-12-19 | konular/39-matematik-bilim.md |
-| 42 | AI çipleri, ihracat denetimi, veri merkezleri ve enerji | T | 2026-11-07 | 2026-12-07 | 2026-12-19 | konular/42-cip-veri-merkezi.md |
-| 45 | Ajan ödemeleri ve kişisel finans | T | 2026-11-16 | 2026-12-04 | 2026-12-19 | konular/45-ajan-odemeleri.md |
-| 49 | AI ile kriptografi zayıflıkları ve kuantum sonrası geçiş | T | 2026-12-07 | 2026-12-07 | 2026-12-19 | konular/49-kriptografi.md |
-| 50 | Ajan birlikte çalışabilirlik standartları (MCP, Agent Skills, AGENTS.md) | T | 2026-12-10 | 2026-12-10 | 2026-12-19 | konular/50-ajan-standartlari.md |
-| 51 | Gerçek zamanlı ses ve çok kipli modeller | T | 2026-12-19 | 2026-12-19 | 2026-12-19 | konular/51-gercek-zamanli-ses.md |
-| 54 | Kodlama ajanları ve ajan çerçeveleri (Claude Code, Codex, Gemini CLI, Grok Build, DSH) | T | 2026-12-20 | 2026-12-16 | 2026-12-20 | konular/54-kodlama-ajanlari.md |
+| 2 | Anthropic (Claude modelleri, ürünler, şirket) | L | 2026-07-27 | 2026-12-22 | 2026-12-22 | konular/02-anthropic.md |
+| 3 | Google / DeepMind (Gemini ailesi) | L | 2026-07-27 | 2026-12-22 | 2026-12-22 | konular/03-google-gemini.md |
+| 6 | Alibaba / Qwen | L | 2026-07-27 | 2026-12-10 | 2026-12-22 | konular/06-qwen.md |
+| 13 | DeepSeek (V4 ailesi, Harness) | L | 2026-08-07 | 2026-12-16 | 2026-12-22 | konular/13-deepseek.md |
+| 26 | OpenAI (GPT-6 ailesi, ürünler) | L | 2026-07-27 | 2026-12-22 | 2026-12-22 | konular/26-openai.md |
+| 28 | Meta (Muse ailesi) | L | 2026-07-27 | 2026-12-19 | 2026-12-22 | konular/28-meta.md |
+| 29 | Mistral AI | L | 2026-09-14 | 2026-12-19 | 2026-12-22 | konular/29-mistral.md |
+| 30 | xAI / SpaceXSI (Grok, Grok Build) | L | 2026-07-27 | 2026-12-10 | 2026-12-22 | konular/30-xai-grok.md |
+| 32 | Z.ai / Zhipu (GLM) | L | 2026-09-21 | 2026-12-04 | 2026-12-22 | konular/32-zai-glm.md |
+| 38 | Moonshot (Kimi) | L | 2026-07-27 | 2026-11-28 | 2026-12-22 | konular/38-kimi.md |
+| 44 | MiniMax | L | 2026-08-31 öncesi | 2026-12-07 | 2026-12-22 | konular/44-minimax.md |
+| 46 | Tencent Hunyuan | L | 2026-11-22 | 2026-12-22 | 2026-12-22 | konular/46-tencent-hunyuan.md |
+| 52 | Perplexity | L | 2026-12-20 | 2026-12-19 | 2026-12-22 | konular/52-perplexity.md |
+| 53 | Microsoft (MAI modelleri, Copilot, araştırma) | L | 2026-12-20 | 2026-12-22 | 2026-12-22 | konular/53-microsoft.md |
+| 12 | AI ajan güvenliği (açıklar, tedarik zinciri, savunma) | T | 2026-08-07 | 2026-12-22 | 2026-12-22 | konular/12-ajan-guvenligi.md |
+| 24 | GitHub taramaları (yeni repolar ve spam desenleri) | T (kalıcı süreç) | 2026-08-10 | 2026-12-22 | 2026-12-22 | konular/24-github-taramalari.md |
+| 33 | Sürekli çalışan kişisel/iş ajanları | T | 2026-10-05 | 2026-12-13 | 2026-12-22 | konular/33-surekli-ajanlar.md |
+| 34 | Frontier güvenlik olayları ve düzenleme | T | 2026-09-28 | 2026-12-22 | 2026-12-22 | konular/34-guvenlik-duzenleme.md |
+| 35 | ABD açık ağırlıklı model yarışı | T | 2026-10-17 | 2026-12-16 | 2026-12-22 | konular/35-abd-acik-agirlik.md |
+| 39 | AI ile matematik ve bilimsel keşif | T | 2026-10-29 | 2026-12-22 | 2026-12-22 | konular/39-matematik-bilim.md |
+| 42 | AI çipleri, ihracat denetimi, veri merkezleri ve enerji | T | 2026-11-07 | 2026-12-22 | 2026-12-22 | konular/42-cip-veri-merkezi.md |
+| 45 | Ajan ödemeleri ve kişisel finans | T | 2026-11-16 | 2026-12-04 | 2026-12-22 | konular/45-ajan-odemeleri.md |
+| 49 | AI ile kriptografi zayıflıkları ve kuantum sonrası geçiş | T | 2026-12-07 | 2026-12-07 | 2026-12-22 | konular/49-kriptografi.md |
+| 50 | Ajan birlikte çalışabilirlik standartları (MCP, Agent Skills, AGENTS.md) | T | 2026-12-10 | 2026-12-10 | 2026-12-22 | konular/50-ajan-standartlari.md |
+| 51 | Gerçek zamanlı ses ve çok kipli modeller | T | 2026-12-19 | 2026-12-19 | 2026-12-22 | konular/51-gercek-zamanli-ses.md |
+| 54 | Kodlama ajanları ve ajan çerçeveleri (Claude Code, Codex, Gemini CLI, Grok Build, DSH) | T | 2026-12-20 | 2026-12-22 | 2026-12-22 | konular/54-kodlama-ajanlari.md |
+| 55 | Kısıtlı ve kademeli model erişimi, araştırma engelleri (Voyager, Daybreak, Fairwind, ön eğitim engeli) | T | 2026-12-22 | 2026-12-22 | 2026-12-22 | konular/55-kisitli-erisim.md |
 
-Notlar: #38 Kimi 19 Aralık'ta arşivlenmişti; laboratuvarlar artık kalıcı olduğu için geri alındı. #47 (Çin'de yerli çiple eğitilen modeller) #42'ye, #48 (model-bağımsız ajan çerçeveleri) #54'e birleştirildi. #52, #53 ve #54 yeni açıldı; "Son güncelleme" sütunları, içlerine taşınan en son doğrulanmış gelişmenin tarihidir.
+Notlar: #55 22 Aralık'ta açıldı (kısıtlı erişim ve araştırma engelleri; #2, #3, #26, #53'ten ayrıştırıldı). #38 Kimi 19 Aralık'ta arşivlenmişti; laboratuvarlar artık kalıcı olduğu için geri alındı. #47 (Çin'de yerli çiple eğitilen modeller) #42'ye, #48 (model-bağımsız ajan çerçeveleri) #54'e birleştirildi. #52, #53 ve #54 yeni açıldı; "Son güncelleme" sütunları, içlerine taşınan en son doğrulanmış gelişmenin tarihidir.
 
 ## Takip Edilen GitHub Repoları
 
 | Repo | Konu | Neden izleniyor | Son (tarih) | Önceki (tarih) |
 |---|---|---|---|---|
-| anthropics/claude-code | #54 | Anthropic'in resmî kodlama ajanı | 159.863 (2026-12-20) | — |
-| openai/codex | #54 | OpenAI'ın resmî kodlama ajanı | 139.322 (2026-12-20) | — |
-| google-gemini/gemini-cli | #54 | Google'ın resmî terminal ajanı | 110.138 (2026-12-20) | — |
-| deepseek-ai/deepseek-harness | #13, #54 | DeepSeek'in eklenti tabanlı ajan çerçevesi | 297.268 (2026-12-19) | 295.644 (2026-12-16) |
-| deepseek-ai/dsh-superagent-prototype | #13 | DeepSeek'in özerk ajan prototipi | 25.630 (2026-12-20) | — |
-| morluto/rea | #54 | Ajanlarla tersine mühendislik aracı; çok büyük topluluk | 505.479 (2026-12-20) | 488.784 (2026-12-04) |
-| sybil-solutions/skill-distill | #54 | Kapalı model oturumunu açık modelin izleyebileceği beceriye dönüştürme | 1.541 (2026-12-19) | 1.504 (2026-12-16) |
-| GoogleChrome/modern-web-guidance | #54 | Kodlama ajanlarına güncel web pratikleri | 31.144 (2026-12-19) | 30.852 (2026-12-16) |
-| modelcontextprotocol/modelcontextprotocol | #50 | MCP spesifikasyonu | 9.974 (2026-12-20) | — |
-| perplexityai/hydra | #52 | Perplexity'nin açık çoklu-ajan araştırma sistemi | 130 (2026-12-20) | — |
-| leanprover-community/riemann-hypothesis | #39 | Riemann Hipotezi'nin Lean formalizasyonu | 1.797 (2026-12-19) | 1.785 (2026-12-16) |
-| AxiomMath/CFSG | #39 | Sonlu basit grupların sınıflandırmasının Lean formalizasyonu | 185 (2026-12-20) | 166 (2026-11-16) |
-| ⚠️ walidboulanouar/freefall | #24 | 3 günde 8 binden 31 bine çıkan ses+ekran ajanı; büyümenin gerçekliği belirsiz. En fazla iki rapor daha izlenecek. | 30.938 (2026-12-19) | 8.078 (2026-12-16) |
+| anthropics/claude-code | #54 | Anthropic'in resmî kodlama ajanı | 160.046 (2026-12-22) | 159.863 (2026-12-20) |
+| openai/codex | #54 | OpenAI'ın resmî kodlama ajanı | 139.538 (2026-12-22) | 139.322 (2026-12-20) |
+| google-gemini/gemini-cli | #54 | Google'ın resmî terminal ajanı | 110.165 (2026-12-22) | 110.138 (2026-12-20) |
+| deepseek-ai/deepseek-harness | #13, #54 | DeepSeek'in eklenti tabanlı ajan çerçevesi | 298.430 (2026-12-22) | 297.268 (2026-12-19) |
+| deepseek-ai/dsh-superagent-prototype | #13 | DeepSeek'in özerk ajan prototipi | 25.655 (2026-12-22) | 25.630 (2026-12-20) |
+| morluto/rea | #54 | Ajanlarla tersine mühendislik aracı; çok büyük topluluk | 506.916 (2026-12-22) | 505.479 (2026-12-20) |
+| sybil-solutions/skill-distill | #54 | Kapalı model oturumunu açık modelin izleyebileceği beceriye dönüştürme | 1.618 (2026-12-22) | 1.541 (2026-12-19) |
+| GoogleChrome/modern-web-guidance | #54 | Kodlama ajanlarına güncel web pratikleri | 31.361 (2026-12-22) | 31.144 (2026-12-19) |
+| modelcontextprotocol/modelcontextprotocol | #50 | MCP spesifikasyonu | 9.983 (2026-12-22) | 9.974 (2026-12-20) |
+| perplexityai/hydra | #52 | Perplexity'nin açık çoklu-ajan araştırma sistemi | 139 (2026-12-22) | 130 (2026-12-20) |
+| leanprover-community/riemann-hypothesis | #39 | Riemann Hipotezi'nin Lean formalizasyonu | 1.810 (2026-12-22) | 1.797 (2026-12-19) |
+| AxiomMath/CFSG | #39 | Sonlu basit grupların sınıflandırmasının Lean formalizasyonu | 186 (2026-12-22) | 185 (2026-12-20) |
+| ⚠️ walidboulanouar/freefall | #24 | 3 günde 8 binden 31 bine çıkan ses+ekran ajanı; büyümenin gerçekliği belirsiz. 22 Aralık'ta üç günde %25,2 daha arttı (anomali sınırında); en fazla bir rapor daha (25 Aralık) izlenecek, sonra karar verilecek. | 38.722 (2026-12-22) | 30.938 (2026-12-19) |
 
 Listeden çıkarılanlar (2026-12-20): `awesome-chatgpt-trading`, `awesome-claude-trading`, `awesome-free-fable` (sahte yıldız ve korsan kurulum deseni gösteren aynı hesaplar), `php2shell-checker`, `leanrea`, `REA-Prompts` (arşivlenmiş konulara bağlı, değişim yok), `wrong-nebula/forma` (API'de bulunamıyor).
 
@@ -137,3 +138,4 @@ Arşivdeki bir tema yeniden gündeme gelirse dosyası `konular/` altında yenide
 - 2026-08-10 – 2026-12-16: bkz. git geçmişi.
 - 2026-12-19 (pencere 17–19 Aralık): 1 yeni konu (#51), 15 güncelleme, Kimi (#38) arşivlendi. Ana olaylar: Claude Conjectures, Mistral 5 önizlemesi, Gemini Decision 2, Google–FTC uzlaşması.
 - 2026-12-20: **Yapı değişikliği** (Kerem'in isteğiyle). Tek dosyalı takip listesi; dizin dosyası, `konular/` klasörü ve `kaynaklar.md` olarak bölündü. Boyut sınırı ve sıkıştırma kaldırıldı; tam cümle kuralı, üç düzeyli doğrulama, kalıcı laboratuvar konuları, açık repo takip tablosu ve haftalık keşif eklendi. Kimi geri alındı; #47 ve #48 birleştirildi; #52 Perplexity, #53 Microsoft ve #54 kodlama ajanları açıldı. 19 Aralık raporu yeni biçimde yeniden yazıldı.
+- 2026-12-22 (pencere 20–22 Aralık; ilk haftalık keşif): 1 yeni konu (#55), 12 güncelleme (#2, #3, #12, #24, #26, #34, #39, #42, #46, #53, #54, #55), arşivlenen yok. Ana olaylar: Claude Opus 5.6 ve Sonnet 5.6, Anthropic'in ön eğitim araştırması engeli ve tepki, OpenAI EIM1 olayı, Voyager/GPT-Ada ve GPT-6.2 Cyber, Kongre'nin çip ihracat denetimi paketi, Pluto Security'nin IDE açığı. Keşif: 19 Aralık raporunda eksik kalan Gemini Helium, Gemini Titanium, Anthropic'in 18 Aralık engel duyurusu ve Tencent Hy sayfası bulundu.
